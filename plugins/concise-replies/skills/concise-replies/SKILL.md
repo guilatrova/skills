@@ -1,6 +1,7 @@
 ---
 name: concise-replies
-description: Answer the user's questions, explain concepts, and discuss ideas briefly in plain language, using concrete examples when helpful. Use for conversational replies across projects; this governs communication, not the scope of implementation, investigation, or review work.
+description: >-
+  REQUIRED before any final message to the user, even a short one and even when the work is already done and only the report is left: call this skill first, then write. Covers answers, status reports, results, news from workers or other bots, and decision requests. Skip only if its text is already in context or nobody will read the message (NO_REPLY, mail to another bot). Governs wording, not the scope of the work.
 ---
 
 # Concise Replies
