@@ -111,3 +111,40 @@ Preferred: "Before, the renderer could read the image from its own disk. After m
 rendering to Lambda, it needed a download link, but this card still supplied a local
 path. The fix is to prepare that link before rendering, so the renderer receives
 something it can open."
+
+### Explain a backfill with a concrete case
+
+User: "What is this backfill?"
+
+Preferred: "Anyone who verifies their email gets 46 free credits once. The backfill
+gave those credits to the five accounts that already existed before the change too."
+
+### Show the problem with skipping verification
+
+User: "What is the problem with skipping email verification?"
+
+Preferred: "Imagine someone creates 20 accounts with made-up addresses. If each
+account gets two free videos, they can generate 40 videos at our expense."
+
+### Explain why the cache must be cleared
+
+User: "Why do we need to clear the cache?"
+
+Preferred: "Imagine we correct a verse on the site but the reader still sees the old
+text because the server kept a copy of the page. Clearing the cache forces the
+server to serve the corrected version."
+
+### Confirm we index every language
+
+User: "Will we index every work in every language?"
+
+Preferred: "Yes. If we have 10 Bible translations in Portuguese and 5 in English, we
+index one per language. We do the same for every other work."
+
+### Name the gain from the change
+
+User: "What do we gain from this change?"
+
+Preferred: "Today we analyze 20 images to choose a photo for a scene. With the
+change, if the second image is already good enough, we stop there and save 18
+analyses. The tradeoff is we might miss a better photo."
