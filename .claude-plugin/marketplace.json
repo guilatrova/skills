@@ -17,6 +17,11 @@
       "description": "Short, plain-language answers that respond to the literal question"
     },
     {
+      "name": "instruction-hygiene",
+      "source": "./plugins/instruction-hygiene",
+      "description": "Audit agent instructions for what changes behavior and where each rule belongs"
+    },
+    {
       "name": "design-interview",
       "source": "./plugins/design-interview",
       "description": "Finds what a screen should look like by comparing rendered mockups, one question at a time, then writes the design direction"

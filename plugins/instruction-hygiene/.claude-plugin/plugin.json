@@ -1,0 +1,11 @@
+{
+  "name": "instruction-hygiene",
+  "version": "1.0.0",
+  "description": "Audit agent instructions for what changes behavior and where each rule belongs",
+  "author": {
+    "name": "Guilherme Latrova",
+    "url": "https://github.com/guilatrova"
+  },
+  "repository": "https://github.com/guilatrova/skills",
+  "license": "MIT"
+}
