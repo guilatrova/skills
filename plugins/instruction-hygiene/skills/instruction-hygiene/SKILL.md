@@ -1,6 +1,6 @@
 ---
 name: instruction-hygiene
-description: Audit, shorten, or place agent instructions in SOUL.md, AGENTS.md, skills, prompts, and other standing instructions. Use when deciding what to keep, rewrite, move, or cut and checking whether the edits preserve the intended behavior.
+description: Audit, shorten, or place agent instructions in SOUL.md, AGENTS.md, skills, prompts, and other standing instructions. Use right after creating a skill or changing what one tells the agent to do, before reporting it done. Also use when deciding what to keep, rewrite, move, or cut and checking whether the edits preserve the intended behavior.
 ---
 
 # Instruction hygiene
