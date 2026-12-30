@@ -8,6 +8,7 @@ Each skill is a plain `SKILL.md` folder, so it also works in Codex and any agent
 | --- | --- |
 | [code-quality](#code-quality) | Makes the agent plan and review changes against a concrete quality bar, with a read-only reviewer subagent |
 | [concise-replies](#concise-replies) | Makes the agent answer questions briefly, in plain language, starting with the literal answer |
+| [instruction-hygiene](#instruction-hygiene) | Audits instruction edits against the tasks, audiences, and rules they affect |
 | [design-interview](#design-interview) | Finds what a screen should look like by comparing rendered mockups, one question at a time |
 | [cache-keeper](#cache-keeper) | A Claude Code mod that keeps the prompt cache warm while you are away and writes a handoff before it gives up |
 
@@ -21,6 +22,7 @@ Add the marketplace once, then install the plugins you want:
 claude plugin marketplace add guilatrova/skills
 claude plugin install code-quality@guilatrova-skills
 claude plugin install concise-replies@guilatrova-skills
+claude plugin install instruction-hygiene@guilatrova-skills
 claude plugin install design-interview@guilatrova-skills
 claude plugin install cache-keeper@guilatrova-skills
 ```
@@ -39,6 +41,7 @@ Plugin skills and agents are namespaced by the plugin name:
 | code-quality skill | `/code-quality:code-quality` |
 | reviewer subagent | `code-quality:quality-reviewer` (or `@agent-code-quality:quality-reviewer`) |
 | concise-replies skill | `/concise-replies:concise-replies` |
+| instruction-hygiene skill | `/instruction-hygiene:instruction-hygiene` |
 | design-interview skill | `/design-interview:design-interview` |
 | cache-keeper command | `/keepalive on`, `/keepalive off`, `/keepalive status` |
 
@@ -62,6 +65,7 @@ git clone https://github.com/guilatrova/skills.git ~/skills
 mkdir -p ~/.agents/skills ~/.codex/agents
 ln -s ~/skills/plugins/code-quality/skills/code-quality ~/.agents/skills/code-quality
 ln -s ~/skills/plugins/concise-replies/skills/concise-replies ~/.agents/skills/concise-replies
+ln -s ~/skills/plugins/instruction-hygiene/skills/instruction-hygiene ~/.agents/skills/instruction-hygiene
 ln -s ~/skills/plugins/design-interview/skills/design-interview ~/.agents/skills/design-interview
 ln -s ~/skills/codex/agents/quality_reviewer.toml ~/.codex/agents/quality_reviewer.toml
 ```
@@ -170,6 +174,13 @@ Before: a page on the preference parser, the storage layer and three possible ne
 After: "Yes. Simple preferences such as 'prefer YouTube' already work. Arbitrary conditions such
 as 'use AI whenever the scene is conceptual' are not implemented."
 
+## instruction-hygiene
+
+Use this skill to audit or edit agent instructions in files such as `SOUL.md`, `AGENTS.md`,
+and `SKILL.md`, as well as prompts and other standing instructions. It traces which rules
+load for each audience, cites evidence for cuts and moves, and compares the same ordinary
+and risky scenarios before and after an edit. The workflow is self-contained.
+
 ## design-interview
 
 **Why it exists.** You look at a screen and know it is wrong ("looks like a web app", "too
@@ -237,6 +248,9 @@ plugins/
   concise-replies/
     .claude-plugin/plugin.json
     skills/concise-replies/SKILL.md
+  instruction-hygiene/
+    .claude-plugin/plugin.json
+    skills/instruction-hygiene/SKILL.md
   design-interview/
     .claude-plugin/plugin.json
     skills/design-interview/        # SKILL.md + scripts/
