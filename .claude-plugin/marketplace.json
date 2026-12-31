@@ -19,7 +19,7 @@
     {
       "name": "instruction-hygiene",
       "source": "./plugins/instruction-hygiene",
-      "description": "Audit agent instructions for what changes behavior and where each rule belongs"
+      "description": "Write, edit, and audit agent instructions for what changes behavior and where each rule belongs"
     },
     {
       "name": "design-interview",

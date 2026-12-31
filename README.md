@@ -8,7 +8,7 @@ Each skill is a plain `SKILL.md` folder, so it also works in Codex and any agent
 | --- | --- |
 | [code-quality](#code-quality) | Makes the agent plan and review changes against a concrete quality bar, with a read-only reviewer subagent |
 | [concise-replies](#concise-replies) | Makes the agent answer questions briefly, in plain language, starting with the literal answer |
-| [instruction-hygiene](#instruction-hygiene) | Audits instruction edits against the tasks, audiences, and rules they affect |
+| [instruction-hygiene](#instruction-hygiene) | Writes and audits agent instructions against the tasks, audiences, and rules they affect |
 | [design-interview](#design-interview) | Finds what a screen should look like by comparing rendered mockups, one question at a time |
 | [cache-keeper](#cache-keeper) | A Claude Code mod that keeps the prompt cache warm while you are away and writes a handoff before it gives up |
 
@@ -176,8 +176,10 @@ as 'use AI whenever the scene is conceptual' are not implemented."
 
 ## instruction-hygiene
 
-Use this skill to audit or edit agent instructions in files such as `SOUL.md`, `AGENTS.md`,
-and `SKILL.md`, as well as prompts and other standing instructions. It traces which rules
+Use this skill to write, edit, or audit agent instructions in files such as `SOUL.md`,
+`AGENTS.md`, and `SKILL.md`, as well as prompts and other standing instructions. When writing,
+it states what to do and rereads the saved text to cut lines that change nothing: "X, not Y"
+becomes "X". When auditing, it traces which rules
 load for each audience, cites evidence for cuts and moves, and compares the same ordinary
 and risky scenarios before and after an edit. The workflow is self-contained.
 
